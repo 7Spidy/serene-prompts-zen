@@ -70,8 +70,22 @@
       color: var(--muted);
     }
 
+    .site-header-greeting {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px;
+      font-style: italic;
+      letter-spacing: 0.08em;
+      text-transform: none;
+      color: rgba(40,30,20,0.7);
+      white-space: nowrap;
+    }
+
     @media (max-width: 520px) {
       .site-header { padding: 20px 24px; font-size: 10px; }
+      .site-header-greeting { font-size: 15px; }
     }
 
     /* ── Page centering ── */
@@ -175,7 +189,7 @@
 
     /* ── Prompt text ── */
     .prompt-text {
-      font-size: clamp(20px, 5vw, 27px);
+      font-size: clamp(24px, 5.5vw, 33px);
       line-height: 1.58;
       color: var(--ink);
       font-weight: 400;
@@ -316,6 +330,21 @@
       to   { transform: scaleY(1);   opacity: 1;   }
     }
 
+    /* ── Footer credit ── */
+    .site-footer {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      font-family: 'Inter', sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      color: rgba(40,30,20,0.35);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
     /* ── Mobile tweaks ── */
     @media (max-width: 520px) {
       .page { padding: 80px 16px 70px; }
@@ -338,7 +367,8 @@
   <!-- Fixed header -->
   <header class="site-header">
     <span>序 · Serene Prompts</span>
-    <span id="greeting-word"></span>
+    <span class="site-header-greeting" id="greeting-word"></span>
+    <span aria-hidden="true"></span>
   </header>
 
   <!-- Main -->
@@ -371,6 +401,9 @@
 
     </div>
   </main>
+
+  <!-- Footer credit -->
+  <footer class="site-footer">Made with ♥️ by Avi</footer>
 
   <!-- Audio toggle -->
   <button class="audio-toggle" id="audio-toggle" aria-label="Toggle ambient music">
